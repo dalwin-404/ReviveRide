@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import signUpImage from '../../assets/img/Sign Up.png';
 import addVehicleImage from '../../assets/img/Add Your Vehicle.png';
 import scheduleImage from '../../assets/img/Schedule.png';
@@ -10,6 +10,17 @@ import scheduleImage from '../../assets/img/Schedule.png';
  */
 const HowItWorks = () => {
   const [activeStep, setActiveStep] = useState(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const steps = [
     {
@@ -49,15 +60,23 @@ const HowItWorks = () => {
   };
 
   const handleStepLeave = () => {
-    setActiveStep(null);
+    // Only clear on desktop, not on mobile
+    if (!isMobile) {
+      setActiveStep(null);
+    }
   };
 
   const handleStepClick = (index) => {
-    // For mobile: toggle if already active, otherwise set as active
-    if (activeStep === index) {
-      setActiveStep(null);
-    } else {
+    if (isMobile) {
+      // On mobile: always set as active, don't toggle off
       setActiveStep(index);
+    } else {
+      // On desktop: toggle behavior (though hover handles it mostly)
+      if (activeStep === index) {
+        setActiveStep(null);
+      } else {
+        setActiveStep(index);
+      }
     }
   };
 
@@ -105,7 +124,7 @@ const HowItWorks = () => {
                   {/* Default State - White Background with Text */}
                   <div
                     className={`bg-white p-6 sm:p-8 transition-all duration-500 flex flex-col ${
-                      isActive
+                      isActive && !isMobile
                         ? 'opacity-0 absolute inset-0 z-[1]'
                         : 'opacity-100 relative z-[2]'
                     }`}
@@ -139,7 +158,9 @@ const HowItWorks = () => {
                   <div
                     className={`absolute inset-0 transition-all duration-500 ${
                       isActive
-                        ? 'opacity-100 z-[3]'
+                        ? isMobile
+                          ? 'opacity-70 z-[3]'
+                          : 'opacity-100 z-[3]'
                         : 'opacity-0 z-[1] pointer-events-none'
                     }`}
                     onMouseEnter={() => handleStepEnter(index)}
@@ -153,7 +174,13 @@ const HowItWorks = () => {
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
+                      <div
+                        className={`absolute inset-0 ${
+                          isMobile
+                            ? 'bg-gradient-to-b from-black/40 via-black/20 to-black/40'
+                            : 'bg-gradient-to-b from-black/60 via-black/40 to-black/60'
+                        }`}
+                      ></div>
                     </div>
 
                     {/* Text Overlay */}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Star, Quote } from 'lucide-react';
 
 import sarahImage from '../../assets/testimonials/sarah-johnson.jpg';
@@ -12,7 +12,19 @@ import emilyImage from '../../assets/testimonials/emily-rodriguez.jpg';
  */
 const Testimonials = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
-  const testimonials = [
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const allTestimonials = [
     {
       name: 'Sarah Johnson',
       role: 'Business Owner',
@@ -54,6 +66,16 @@ const Testimonials = () => {
       theme: 'purple',
     },
   ];
+
+  // Filter testimonials for mobile: only show Michael Chen, Emily Rodriguez, and David Thompson
+  const testimonials = isMobile
+    ? allTestimonials.filter(
+        (testimonial) =>
+          testimonial.name === 'Michael Chen' ||
+          testimonial.name === 'Emily Rodriguez' ||
+          testimonial.name === 'David Thompson'
+      )
+    : allTestimonials;
 
   // Abstract blurred background patterns suggesting cars and city streets
   const blurredStreetPattern = `data:image/svg+xml,%3Csvg width='1200' height='800' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cfilter id='blur'%3E%3CfeGaussianBlur stdDeviation='15'/%3E%3C/filter%3E%3ClinearGradient id='warmGrad1' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23e5e7eb;stop-opacity:0.4'/%3E%3Cstop offset='50%25' style='stop-color:%23d1d5db;stop-opacity:0.3'/%3E%3Cstop offset='100%25' style='stop-color:%23e5e7eb;stop-opacity:0.4'/%3E%3C/linearGradient%3E%3ClinearGradient id='warmGrad2' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23bfdbfe;stop-opacity:0.25'/%3E%3Cstop offset='100%25' style='stop-color:%23e0e7ff;stop-opacity:0.2'/%3E%3C/linearGradient%3E%3ClinearGradient id='warmGrad3' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23f3f4f6;stop-opacity:0.3'/%3E%3Cstop offset='100%25' style='stop-color:%23e5e7eb;stop-opacity:0.25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url(%23blur)' opacity='0.5'%3E%3Crect x='100' y='300' width='180' height='100' rx='20' fill='url(%23warmGrad1)'/%3E%3Crect x='350' y='280' width='200' height='110' rx='20' fill='url(%23warmGrad2)'/%3E%3Crect x='600' y='290' width='190' height='105' rx='20' fill='url(%23warmGrad1)'/%3E%3Crect x='850' y='310' width='170' height='95' rx='20' fill='url(%23warmGrad3)'/%3E%3Crect x='100' y='500' width='200' height='100' rx='20' fill='url(%23warmGrad2)'/%3E%3Crect x='400' y='480' width='180' height='110' rx='20' fill='url(%23warmGrad1)'/%3E%3Crect x='700' y='490' width='190' height='105' rx='20' fill='url(%23warmGrad3)'/%3E%3C/g%3E%3Cg filter='url(%23blur)' opacity='0.3'%3E%3Cellipse cx='200' cy='200' rx='80' ry='50' fill='%23bfdbfe'/%3E%3Cellipse cx='500' cy='180' rx='70' ry='45' fill='%23e0e7ff'/%3E%3Cellipse cx='800' cy='220' rx='75' ry='48' fill='%23d1d5db'/%3E%3Cellipse cx='300' cy='600' rx='85' ry='52' fill='%23e0e7ff'/%3E%3Cellipse cx='650' cy='620' rx='72' ry='46' fill='%23bfdbfe'/%3E%3Cellipse cx='950' cy='580' rx='78' ry='50' fill='%23d1d5db'/%3E%3C/g%3E%3Cg filter='url(%23blur)' opacity='0.2'%3E%3Cpath d='M 150 400 L 200 380 L 250 400 L 250 450 L 150 450 Z' fill='%2393c5fd'/%3E%3Cpath d='M 400 380 L 450 360 L 500 380 L 500 430 L 400 430 Z' fill='%23bfdbfe'/%3E%3Cpath d='M 700 390 L 750 370 L 800 390 L 800 440 L 700 440 Z' fill='%2393c5fd'/%3E%3Cpath d='M 250 600 L 300 580 L 350 600 L 350 650 L 250 650 Z' fill='%23bfdbfe'/%3E%3Cpath d='M 600 580 L 650 560 L 700 580 L 700 630 L 600 630 Z' fill='%2393c5fd'/%3E%3C/g%3E%3Cg opacity='0.15'%3E%3Ccircle cx='150' cy='150' r='40' fill='%23bfdbfe' filter='url(%23blur)'/%3E%3Ccircle cx='450' cy='130' r='35' fill='%23e0e7ff' filter='url(%23blur)'/%3E%3Ccircle cx='750' cy='140' r='38' fill='%23d1d5db' filter='url(%23blur)'/%3E%3Ccircle cx='200' cy='700' r='42' fill='%23e0e7ff' filter='url(%23blur)'/%3E%3Ccircle cx='600' cy='720' r='36' fill='%23bfdbfe' filter='url(%23blur)'/%3E%3Ccircle cx='900' cy='680' r='39' fill='%23d1d5db' filter='url(%23blur)'/%3E%3C/g%3E%3C/svg%3E`;
@@ -135,37 +157,58 @@ const Testimonials = () => {
           style={{ height: '520px' }}
         >
           {testimonials.map((testimonial, index) => {
-            const layout = [
-              {
-                translateX: -260,
-                rotate: -12,
-                zIndex: 10,
-                opacity: 0.75,
-                scale: 0.92,
-              },
-              {
-                translateX: -140,
-                rotate: -7,
-                zIndex: 20,
-                opacity: 0.85,
-                scale: 0.96,
-              },
-              { translateX: 0, rotate: 0, zIndex: 60, opacity: 1, scale: 1 },
-              {
-                translateX: 140,
-                rotate: 7,
-                zIndex: 20,
-                opacity: 0.85,
-                scale: 0.96,
-              },
-              {
-                translateX: 260,
-                rotate: 12,
-                zIndex: 10,
-                opacity: 0.75,
-                scale: 0.92,
-              },
-            ][index % 5];
+            // Layout for 3 cards on mobile, 5 cards on desktop
+            const layouts = isMobile
+              ? [
+                  {
+                    translateX: -140,
+                    rotate: -7,
+                    zIndex: 20,
+                    opacity: 0.85,
+                    scale: 0.96,
+                  },
+                  { translateX: 0, rotate: 0, zIndex: 60, opacity: 1, scale: 1 },
+                  {
+                    translateX: 140,
+                    rotate: 7,
+                    zIndex: 20,
+                    opacity: 0.85,
+                    scale: 0.96,
+                  },
+                ]
+              : [
+                  {
+                    translateX: -260,
+                    rotate: -12,
+                    zIndex: 10,
+                    opacity: 0.75,
+                    scale: 0.92,
+                  },
+                  {
+                    translateX: -140,
+                    rotate: -7,
+                    zIndex: 20,
+                    opacity: 0.85,
+                    scale: 0.96,
+                  },
+                  { translateX: 0, rotate: 0, zIndex: 60, opacity: 1, scale: 1 },
+                  {
+                    translateX: 140,
+                    rotate: 7,
+                    zIndex: 20,
+                    opacity: 0.85,
+                    scale: 0.96,
+                  },
+                  {
+                    translateX: 260,
+                    rotate: 12,
+                    zIndex: 10,
+                    opacity: 0.75,
+                    scale: 0.92,
+                  },
+                ];
+            
+            const layout = layouts[index % layouts.length];
 
             const isHovered = hoveredIndex === index;
             const hoverScale = 1.1;
