@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Target,
@@ -192,6 +192,17 @@ const StoryRoadmapSlider = ({ milestones }) => {
  * Displays company information, mission, vision, values, and story
  */
 const About = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
   const values = [
     {
       icon: Shield,
@@ -597,7 +608,8 @@ const About = () => {
 
       {/* CTA Section */}
       <section className="py-16 sm:py-20 lg:py-32 bg-white relative overflow-hidden">
-        {/* Floating Logos and Doodles */}
+        {/* Floating Logos and Doodles - Hidden on mobile */}
+        {!isMobile && (
         <div className="absolute inset-0 pointer-events-none">
           {/* Top Left - Logo */}
           <div className="absolute top-10 left-10 w-16 h-16 bg-black rounded-xl shadow-lg transform rotate-6 opacity-80">
@@ -740,6 +752,7 @@ const About = () => {
             </svg>
           </div>
         </div>
+        )}
 
         {/* Central Content */}
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">

@@ -1577,3 +1577,13 @@
 .dashboard-bg-admin .text-gray-700 {
   color: #e2e8f0;
 }
+
+/* Hide scrollbar for services cards on mobile */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

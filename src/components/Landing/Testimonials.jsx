@@ -13,6 +13,7 @@ import emilyImage from '../../assets/testimonials/emily-rodriguez.jpg';
 const Testimonials = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
+  const [centerIndex, setCenterIndex] = useState(1); // Center card index (middle of 3 cards)
 
   useEffect(() => {
     const checkMobile = () => {
@@ -154,61 +155,85 @@ const Testimonials = () => {
         {/* Layered, non-scrolling fanned-out cards */}
         <div
           className="relative w-full max-w-6xl mx-auto py-10"
-          style={{ height: '520px' }}
+          style={{ height: isMobile ? '400px' : '520px' }}
         >
           {testimonials.map((testimonial, index) => {
             // Layout for 3 cards on mobile, 5 cards on desktop
-            const layouts = isMobile
-              ? [
-                  {
-                    translateX: -140,
-                    rotate: -7,
-                    zIndex: 20,
-                    opacity: 0.85,
-                    scale: 0.96,
-                  },
-                  { translateX: 0, rotate: 0, zIndex: 60, opacity: 1, scale: 1 },
-                  {
-                    translateX: 140,
-                    rotate: 7,
-                    zIndex: 20,
-                    opacity: 0.85,
-                    scale: 0.96,
-                  },
-                ]
-              : [
-                  {
-                    translateX: -260,
-                    rotate: -12,
-                    zIndex: 10,
-                    opacity: 0.75,
-                    scale: 0.92,
-                  },
-                  {
-                    translateX: -140,
-                    rotate: -7,
-                    zIndex: 20,
-                    opacity: 0.85,
-                    scale: 0.96,
-                  },
-                  { translateX: 0, rotate: 0, zIndex: 60, opacity: 1, scale: 1 },
-                  {
-                    translateX: 140,
-                    rotate: 7,
-                    zIndex: 20,
-                    opacity: 0.85,
-                    scale: 0.96,
-                  },
-                  {
-                    translateX: 260,
-                    rotate: 12,
-                    zIndex: 10,
-                    opacity: 0.75,
-                    scale: 0.92,
-                  },
-                ];
+            let layouts, layout;
             
-            const layout = layouts[index % layouts.length];
+            if (isMobile) {
+              // Mobile: Use centerIndex to determine which card is in center
+              const relativePos = index - centerIndex;
+              layouts = [
+                {
+                  translateX: -100,
+                  rotate: -5,
+                  zIndex: 20,
+                  opacity: 0.85,
+                  scale: 0.85,
+                },
+                { translateX: 0, rotate: 0, zIndex: 60, opacity: 1, scale: 1 },
+                {
+                  translateX: 100,
+                  rotate: 5,
+                  zIndex: 20,
+                  opacity: 0.85,
+                  scale: 0.85,
+                },
+              ];
+              
+              // Map relative position to layout
+              if (relativePos === -1) {
+                layout = layouts[0]; // Left card
+              } else if (relativePos === 0) {
+                layout = layouts[1]; // Center card
+              } else if (relativePos === 1) {
+                layout = layouts[2]; // Right card
+              } else {
+                // Cards outside visible range
+                layout = {
+                  translateX: relativePos < 0 ? -150 : 150,
+                  rotate: relativePos < 0 ? -10 : 10,
+                  zIndex: 10,
+                  opacity: 0.3,
+                  scale: 0.7,
+                };
+              }
+            } else {
+              // Desktop: Original 5-card layout
+              layouts = [
+                {
+                  translateX: -260,
+                  rotate: -12,
+                  zIndex: 10,
+                  opacity: 0.75,
+                  scale: 0.92,
+                },
+                {
+                  translateX: -140,
+                  rotate: -7,
+                  zIndex: 20,
+                  opacity: 0.85,
+                  scale: 0.96,
+                },
+                { translateX: 0, rotate: 0, zIndex: 60, opacity: 1, scale: 1 },
+                {
+                  translateX: 140,
+                  rotate: 7,
+                  zIndex: 20,
+                  opacity: 0.85,
+                  scale: 0.96,
+                },
+                {
+                  translateX: 260,
+                  rotate: 12,
+                  zIndex: 10,
+                  opacity: 0.75,
+                  scale: 0.92,
+                },
+              ];
+              layout = layouts[index % layouts.length];
+            }
 
             const isHovered = hoveredIndex === index;
             const hoverScale = 1.1;
@@ -246,10 +271,17 @@ const Testimonials = () => {
 
             const styles = getCardStyles();
 
+            const handleCardClick = () => {
+              if (isMobile) {
+                // On mobile, clicking a card moves it to center
+                setCenterIndex(index);
+              }
+            };
+
             return (
               <article
                 key={index}
-                className="absolute w-72 sm:w-80 rounded-xl p-5 sm:p-6 shadow-xl border"
+                className={`absolute ${isMobile ? 'w-64' : 'w-72 sm:w-80'} rounded-xl ${isMobile ? 'p-4' : 'p-5 sm:p-6'} shadow-xl border cursor-pointer`}
                 style={{
                   left: '50%',
                   top: '50%',
@@ -268,8 +300,9 @@ const Testimonials = () => {
                   transition:
                     'transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 250ms ease, box-shadow 300ms ease, z-index 0ms',
                 }}
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
+                onMouseEnter={() => !isMobile && setHoveredIndex(index)}
+                onMouseLeave={() => !isMobile && setHoveredIndex(null)}
+                onClick={handleCardClick}
                 aria-label={`Testimonial from ${testimonial.name}`}
               >
                 {/* Quote Icon */}

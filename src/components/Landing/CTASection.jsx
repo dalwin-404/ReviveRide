@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 // Import client logos
@@ -16,6 +16,18 @@ import valvolineLogo from '../../assets/clients/Valvoline Instant Oil Change_idb
  * Clean white background with scattered client logos
  */
 const CTASection = () => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768 || 'ontouchstart' in window);
+    };
+    
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
   return (
     <section
       id="cta"
@@ -23,7 +35,8 @@ const CTASection = () => {
       aria-labelledby="cta-heading"
       style={{ zIndex: 1 }}
     >
-      {/* Floating Logos and Doodles */}
+      {/* Floating Logos and Doodles - Hidden on mobile */}
+      {!isMobile && (
       <div className="absolute inset-0 pointer-events-none">
         {/* Top Left - Logo */}
         <div className="absolute top-10 left-10 w-16 h-16 bg-black rounded-xl shadow-lg transform rotate-6 opacity-80">
@@ -159,6 +172,7 @@ const CTASection = () => {
           </svg>
         </div>
       </div>
+      )}
 
       {/* Central Content */}
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
