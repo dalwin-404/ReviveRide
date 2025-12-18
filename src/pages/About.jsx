@@ -12,6 +12,8 @@ import {
   CheckCircle,
   ArrowRight,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import Navbar from '../components/Landing/Navbar';
 import Footer from '../components/Landing/Footer';
@@ -60,6 +62,18 @@ const StoryRoadmapSlider = ({ milestones }) => {
   };
 
   const handleCardLeave = () => {
+    setHoveredIndex(null);
+  };
+
+  const handlePrev = () => {
+    const prevIndex = (activeIndex - 1 + milestones.length) % milestones.length;
+    setActiveIndex(prevIndex);
+    setHoveredIndex(null);
+  };
+
+  const handleNext = () => {
+    const nextIndex = (activeIndex + 1) % milestones.length;
+    setActiveIndex(nextIndex);
     setHoveredIndex(null);
   };
 
@@ -135,7 +149,25 @@ const StoryRoadmapSlider = ({ milestones }) => {
         </div>
 
         {/* 3D Cover Flow Container */}
-        <div className="roadmap-slider-container">
+        <div className="roadmap-slider-container relative">
+          {/* Left Arrow - Glass Style */}
+          <button
+            onClick={handlePrev}
+            className="roadmap-arrow roadmap-arrow--left"
+            aria-label="Previous milestone"
+          >
+            <ChevronLeft size={24} className="text-white" />
+          </button>
+
+          {/* Right Arrow - Glass Style */}
+          <button
+            onClick={handleNext}
+            className="roadmap-arrow roadmap-arrow--right"
+            aria-label="Next milestone"
+          >
+            <ChevronRight size={24} className="text-white" />
+          </button>
+
           <div className="roadmap-slider-track">
             {milestones.map((milestone, index) => (
               <div
